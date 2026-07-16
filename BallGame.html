@@ -1,0 +1,126 @@
+<html lang="en">
+<head>
+<title>dummkopf</title>
+<link href="css/style.css" type="text/css" rel="stylesheet">
+</head>
+
+
+<body>
+<h1>Ball Game</h1>
+<p>I love my ball</p>
+<h2 id="scoreBox"></h2>
+
+<div id="box">
+<img id="ballId" src="image/YAAI.png" alt="Ball image">
+<div id="paddles1">&lt;- -&gt;</div>
+<div id="paddles2">A D</div>
+</div>
+
+<script>
+//define more variables and constants
+var velX, velY; //to store x and y velocity
+const box = document.getElementById("box");
+const ballId = document.getElementById("ballId");
+const paddles1 = document.getElementById("paddles1");
+const paddles2 = document.getElementById("paddles2");
+var ballX = 0, ballY = 0;
+const minLeft = minTop = 0;
+const maxTop = box.offsetHeight - ballId.offsetHeight, maxLeft = box.offsetWidth - ballId.offsetWidth;
+
+//function to pick random number from a min-max range
+function RandomRange(min, max) {
+return Math.round(Math.random() * (max - min) + min);
+}
+
+var paddles1X = box.offsetHeight/2
+var paddles2X = box.offsetHeight/2
+paddles1.style.left = paddles1X+"px"
+paddles2.style.left = paddles2X+"px"
+paddles1.style.top = -50 + "px";
+paddles2.style.top = 400 + "px";
+
+
+document.addEventListener("keydown",function(evt){
+console.log(evt);
+if(evt.code=="ArrowRight"){
+	if(paddles1X > box.offsetHeight) return
+	paddles1X += 10
+	paddles1.style.left = paddles1X+"px"; //set left property to ball x variable
+}
+if(evt.code=="ArrowLeft"){
+if(paddles1X < 40) return
+paddles1X -= 10
+	paddles1.style.left = paddles1X+"px"; //set left property to ball x variable
+}
+if(evt.code=="KeyA"){
+if(paddles2X < 40) return
+paddles2X -= 10
+	paddles2.style.left = paddles2X+"px"; //set left property to ball x variable
+}
+if(evt.code=="KeyD"){
+if(paddles2X > box.offsetHeight) return
+paddles2X += 10
+	paddles2.style.left = paddles2X+"px"; //set left property to ball x variable
+}
+});
+
+
+function MoveBallUsingVelocity() {
+ballX += velX; //increase ball x by velX
+ballY += velY; //increase ball y by velY
+if (ballX > maxLeft) {
+velX = -velX; //reverse the X velocity
+ballX = maxLeft; //snap ballX to maxLeft
+}
+if (ballY > maxTop) {
+velY = -velY;
+ballY = maxTop; //snap ballY to maxTop
+}
+if (ballX < minLeft) {
+velX = -velX;
+ballX = minLeft;
+}
+if (ballY < minTop) {
+velY = -velY;
+ballY = minTop;
+}
+
+if(ballX + ballId.offsetWidth >= paddles1X && ballX <= paddles1X + paddles1.offsetWidth && ballY + ballId.offsetHeight >= 50 && ballY <= 50 + paddles1.offsetHeight){
+velY = -velY + 0.1;
+ballY = 70;
+}
+if(ballX + ballId.offsetWidth >= paddles2X && ballX <= paddles2X + paddles2.offsetWidth && ballY + ballId.offsetHeight >= 400 && ballY >= 400 + paddles2.offsetHeight){
+velY = -velY - 0.1;
+ballY = 420; 
+}
+ballId.style.left = ballX+"px"; //set left property to ball x variable
+ballId.style.top = ballY +"px"; //set top property to ball x variable
+
+
+//ball.innerText = ballX + "," + ballY; //update ball text to show coordinate
+}
+//function to activate MoveBallUsingVelocity
+function StartAutoMove() {
+velX = RandomRange(-10, 10); //pick btw -10 to 10
+velY = RandomRange(-10, 30); //pick btw -10 to 30
+//repeat calling MoveBallUsingVelocity() every 100ms
+setInterval(MoveBallUsingVelocity, 100);
+}
+StartAutoMove(); //invoke the function to activate automove
+
+
+
+function PlaySound(){
+
+popAudio = new Audio("Sound/Sound (" + (Math.floor(Math.random() * 28) + 1) + ").mp3");
+
+popAudio.play();
+popAudio.volume = 0.1;
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+#durianId {
+	position: relative;width:10vw;
+transition: all 0.05s;
+}
+#ballId {
+	position: relative;width:6vw;
+
+}
+#durianId.shrink{
+	width:5vw;opacity: 0;
+	}
+
+@keyframes durianFrames{
+0%{rotate:0}
+25%{rotate:90deg}
+50%{rotate:180deg}
+75%{rotate:270deg}
+100%{rotate:359deg}
+}
+#durianId.anim1{
+	animation: durianFrames 0.5s;
+	}
+#box{width:800px;height:600px;border:solid black 2px}
+
+#paddles1{
+	width:150px;
+	height:25px;
+	position: relative;
+	text-align:center;
+	border:solid black 2px
+	
+}
+#paddles2{
+	
+	width:150px;
+	height:25px;
+	position: relative;
+		text-align:center;
+	border:solid black 2px
+}

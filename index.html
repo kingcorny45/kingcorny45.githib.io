@@ -1,0 +1,98 @@
+<html lang="en">
+<head>
+<title>dummkopf</title>
+<link href="css/style.css" type="text/css" rel="stylesheet">
+</head>
+
+
+<body>
+<h1>Durian Clicker(Beware of Volume)</h1>
+<p>Click durian to catch it. The more Score u get, the faster the durian. Can you reach above 60 before your mind melts in an endless fury?</p>
+<h2 id="scoreBox">Score: 0</h2>
+<img id="durianId" src="image/Durian.png" alt="durian image">
+<script>
+	//document.open();
+	const durianId = document.getElementById("durianId");
+function GetRandom(min,max){
+
+return Math.round(Math.random() * (max - min)) + min;
+}
+function MoveDurian() {
+durianId.style.left = GetRandom(0, 500) + "px";
+durianId.style.top = GetRandom(0, 500) + "px";
+}
+var score=0;
+var Speed = 600 - score
+var moveDurianItvId = setInterval(MoveDurian, 600);
+
+const scoreBox=document.getElementById("scoreBox");
+let popAudio = new Audio;
+
+let alive = true;
+
+
+var PlayerAudio = false;
+function durianCatch() {
+if(alive == false) return;
+alive = false
+if(Speed > 10){
+Speed = 600 - score * 10
+}
+else{
+Speed = 10/score
+}
+
+console.log(Speed)
+clearInterval(moveDurianItvId);  
+moveDurianItvId = setInterval(MoveDurian, Speed);
+durianId.classList.remove("anim1");
+//increases score after clicking
+score++;
+//update html scorebox
+scoreBox.innerHTML = "Score: " + score;
+PlaySound();
+durianId.classList.add("shrink");
+setTimeout(Revive, 1000);
+}
+//link durian to mouseclick to durianCatch function
+durianId.addEventListener("click",durianCatch)
+    //document.close();
+
+document.addEventListener("keydown",function(evt){
+console.log(evt);
+if(evt.code=="KeyT"){
+durianId.classList.add("shrink");
+alive = false
+}
+if(evt.code=="KeyU"){
+durianId.classList.remove("shrink");
+alive = true
+}
+if(evt.code=="KeyA"){
+durianId.classList.add("anim1");
+}
+if(evt.code=="KeyB"){
+durianId.classList.remove("anim1");
+}
+});
+
+function PlaySound(){
+
+popAudio = new Audio("Sound/Sound (" + (Math.floor(Math.random() * 28) + 1) + ").mp3");
+
+popAudio.play();
+popAudio.volume = 0.3;
+
+}
+
+function Revive(){
+alive = true;
+durianId.classList.remove("shrink");
+durianId.classList.add("anim1");
+
+}
+</script>
+
+</body>
+
+</html>
